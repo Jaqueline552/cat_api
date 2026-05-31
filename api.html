@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cat API</title>
+</head>
+<body>
+
+    <h1>¿Qué es o para que sirve una API?</h1>
+    <p>Una API es una herramienta que permite que dos programas se comuniquen para compartir información entre si, es como hacer una soliciitud para utilizar datos o una funcionalidad que ya esta creada por alguien más y usted solo la manda a llamar para usarla. </p>
+    
+    <button id="catBoton">Trae un cat</button>
+    <br>
+    <img id="catFoto" width="300">
+    
+    <script>
+        const boton = document.getElementById("catBoton");
+        const foto = document.getElementById("catFoto");
+    
+        async function obtenerCat() {
+        const respuesta = await fetch('https://api.thecatapi.com/v1/images/search');
+        const datos = await respuesta.json();
+    
+        foto.src = datos[0].url;
+        }
+    
+        boton.addEventListener('click', obtenerCat);
+        obtenerCat();
+    </script>
+ 
+</body>
+</html>
+ 
